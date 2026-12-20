@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Methods &amp; Sources · Food-Miles Carbon Paradox</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Methodology &amp; Emission Factors</div>
+      <h1>Farm gate + freight + storage + greenhouse heat</h1>
+      <p class="lede">Combines farm-gate intensities from <code>FarmToTableAtlas/main/data/farm_to_table.db</code> with representative IPCC/IMO freight emission factors.</p>
+    </section>
+
+    <div class="panel">
+      <div class="panel-h"><h2>Factors used</h2></div>
+      <ul>
+        <li>Freight (kg CO₂ / tonne-km): Ship <code>0.012</code>, Rail <code>0.025</code>, Reefer Truck <code>0.140</code>, Air Cargo <code>1.150</code>.</li>
+        <li>Cold storage: <code>18 kWh / tonne / month</code> scaled by electricity grid carbon intensity.</li>
+        <li>Winter heated greenhouse default: <code>1.8 kg CO₂e / kg</code> incremental heating load.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><h2>Reproduce locally</h2></div>
+      <pre><code>node --test tests/model.test.mjs
+node scripts/results.mjs
+python3 scripts/qa_domain.py</code></pre>
+      <p class="note">Parent project: <a href="https://github.com/sanh2o/farm-to-table-atlas">FarmToTableAtlas</a> · License: MIT.</p>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({
+      brandMain: 'Food-Miles Paradox',
+      brandSub: 'FarmToTableAtlas',
+      repo: 'https://github.com/sanh2o/food-miles-carbon-paradox',
+      tabs: [['home', 'index.html', 'Foods'], ['calc', 'calculator.html', 'Calculator'], ['meth', 'methods.html', 'Methods & sources']],
+      active: 'meth',
+      footerHtml: '<span>FarmToTableAtlas + IPCC/IMO</span><span>MIT License</span>',
+    });
+  </script>
+</body>
+</html>

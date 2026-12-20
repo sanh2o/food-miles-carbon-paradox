@@ -1,0 +1,15 @@
+id,food,farm_co2_kg,sea_total_kg,local_stored_kg,greenhouse_kg,air_total_kg,breakeven_sea_km
+us_qsr_cities-qsr_beef_patty,"100% Ground Beef Patties (IQF)",26.50,26.66,26.57,28.32,35.81,4050
+na_metro-na_salmon,"Atlantic Salmon Fillet (Air-Freighted)",11.80,11.89,11.83,13.62,15.93,675
+europe_hub-eu_kenyan_beans,"Air-Freighted Fine Green Beans",10.40,10.49,10.43,12.22,14.53,675
+europe_hub-eu_matcha_tea,"Ceremonial Uji Matcha & Oat Base",9.20,9.36,9.27,11.02,18.51,4050
+us_qsr_cities-qsr_deli_turkey_pork,"Sliced Deli Turkey, Salami & Pepperoni",8.40,8.56,8.47,10.22,17.71,4050
+na_metro-na_coffee,"Specialty Arabica Coffee Beans",7.90,8.06,7.97,9.72,17.21,4050
+europe_hub-eu_brittany_butter,"Cultured Butter & European Dairy",7.60,7.76,7.67,9.42,16.91,4050
+india_metro-in_cocoa_bean,"Cocoa Beans & Butter (Chocolate)",6.80,6.96,6.87,8.62,16.11,4050
+us_qsr_cities-qsr_cheese_dairy,"QSR Dairy (American, Monterey Jack, Provolone & Buttermilk)",6.40,6.56,6.47,8.22,15.71,4050
+us_qsr_cities-qsr_broiler_chicken,"QSR Broiler Chicken (Bone-In & Thighs)",5.80,5.96,5.87,7.62,15.11,4050
+india_metro-in_chicken,"Broiler Poultry (Fresh / Chilled)",5.40,5.49,5.43,7.22,9.53,675
+na_metro-na_dairy_cheese,"Dairy (Whole Milk & Mozzarella)",4.20,4.36,4.27,6.02,13.51,4050
+india_metro-in_milk_butter,"Cooperative Dairy (Milk & Butter)",3.40,3.56,3.47,5.22,12.71,4050
+india_metro-in_edible_oil,"Refined Cooking Oil (Sunflower / Palm)",2.90,3.06,2.97,4.72,12.21,4050

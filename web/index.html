@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Food-Miles Carbon Paradox · Sea vs. Storage vs. Air</title>
+  <meta name="description" content="Thirty-eight food supply records from FarmToTableAtlas paired with IPCC/IMO freight factors: compare farm production, ocean shipping, rail, reefer truck, air cargo, cold storage, and winter heated greenhouses.">
+  <meta property="og:title" content="The Food-Miles Carbon Paradox · Sea vs. Storage vs. Air">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Food Systems · Supply Chain CO₂ · FarmToTableAtlas</div>
+      <h1>10,000 km by ship beats 6 months in a cold room or greenhouse</h1>
+      <p class="lede">Distance alone is a misleading climate metric. Ocean container ships emit roughly 95× less CO₂ per tonne-km than air cargo—meaning what you eat and how off-season crops are stored or heated usually outweighs ocean food miles.</p>
+    </section>
+
+    <div class="kpis" id="hero-kpis"></div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Freight emission factors (kg CO₂ per tonne-km)</h2>
+        <span class="note">Logarithmic intuition: air cargo dominates distance emissions</span>
+      </div>
+      <div id="chart-modes"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Farm-gate CO₂ intensity across FarmToTableAtlas foods (kg CO₂/kg)</h2>
+        <span class="note">Dairy &amp; protein dwarf bulk produce before transport even starts</span>
+      </div>
+      <div id="chart-foods"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><h2>Food supply ledger</h2><a class="note" href="calculator.html">Compare 5 sourcing pathways →</a></div>
+      <div class="tw"><table id="tbl-foods"></table></div>
+    </div>
+
+    <div class="callout">
+      <b>The two rules of low-carbon food logistics:</b> (1) <i>Never fly perishables</i>—air cargo adds ~10 kg CO₂/kg over a 10,000 km hop; (2) <i>Watch the grid &amp; greenhouse</i>—six months of coal-powered cold storage or winter greenhouse heating emits more than thousands of ocean shipping kilometers.
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, renderChrome, hBars, clear } from './js/kit.js';
+    import { evaluatePathways } from './js/model.js';
+
+    renderChrome({
+      brandMain: 'Food-Miles Paradox',
+      brandSub: 'FarmToTableAtlas',
+      repo: 'https://github.com/sanh2o/food-miles-carbon-paradox',
+      tabs: [['home', 'index.html', 'Foods'], ['calc', 'calculator.html', 'Calculator'], ['meth', 'methods.html', 'Methods & sources']],
+      active: 'home',
+      footerHtml: '<span>Data: FarmToTableAtlas SQLite DB + IPCC/IMO freight factors</span><span><a href="methods.html">Methods &amp; sources</a></span>',
+    });
+
+    const data = await (await fetch('./data/foods.json')).json();
+    const evals = data.foods.map((f) => evaluatePathways(f, { seaKm: 9500, storageMonths: 6, gridGco2Kwh: 450 }));
+
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi"><span class="k">Air vs. Ship CO₂ factor</span><b>${fmt.n(data.modes.air.kg_co2_per_tkm / data.modes.ship.kg_co2_per_tkm, 0)}×</b><span class="s">1.15 vs. 0.012 kg CO₂/t-km</span></div>
+      <div class="kpi"><span class="k">6 mo cold-store = sea km</span><b>${fmt.n(evals[0].breakEvenSeaKm, 0)} km</b><span class="s">At 450 gCO₂/kWh grid</span></div>
+      <div class="kpi"><span class="k">DB sources audited</span><b>${data.db_source_count}</b><span class="s">${data.foods.length} foods compared</span></div>
+      <div class="kpi"><span class="k">Greenhouse winter penalty</span><b>+1.8 kg</b><span class="s">CO₂/kg (vs. ~0.11 ship 9.5k km)</span></div>
+    `;
+
+    hBars(clear(document.getElementById('chart-modes')), Object.values(data.modes).sort((a, b) => a.kg_co2_per_tkm - b.kg_co2_per_tkm)
+      .map((m) => [m.label, m.kg_co2_per_tkm, m.kg_co2_per_tkm > 0.5 ? COL.terra : m.kg_co2_per_tkm > 0.1 ? COL.ochre : COL.sage]),
+      { W: 640, left: 175, unit: (v) => `${v.toFixed(3)} kg` });
+
+    hBars(clear(document.getElementById('chart-foods')), data.foods.slice(0, 10).map((f) => [
+      f.name.split(' (')[0], f.farm_co2_kg, f.farm_co2_kg > 2 ? COL.terra : COL.teal,
+    ]), { W: 640, left: 175, unit: (v) => `${fmt.n(v, 2)} kg` });
+
+    document.getElementById('tbl-foods').innerHTML = `<thead><tr>
+      <th>Food item</th><th>Category</th><th class="num">Farm CO₂</th><th class="num">Ship 9.5k km</th><th class="num">Air cargo</th><th class="num">6m Stored</th>
+    </tr></thead><tbody>${evals.map((e, i) => `<tr>
+      <td><a href="calculator.html?id=${e.id}"><b>${e.name}</b></a></td>
+      <td>${data.foods[i].category}</td>
+      <td class="num">${fmt.n(e.farmCo2Kg, 2)} kg</td>
+      <td class="num">${fmt.n(e.pathways[1].total, 2)} kg</td>
+      <td class="num">${fmt.n(e.pathways[4].total, 2)} kg</td>
+      <td class="num">${fmt.n(e.pathways[2].total, 2)} kg</td>
+    </tr>`).join('')}</tbody>`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>5-Pathway Carbon Simulator · Food-Miles Paradox</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Interactive Lifecycle CO₂ Comparator</div>
+      <h1>Compare local fresh, cold storage, greenhouse, ship &amp; air</h1>
+      <p class="lede">Pick any food item and sweep ocean shipping distance, cold-room storage months, grid carbon intensity, and winter greenhouse heating.</p>
+    </section>
+
+    <div class="controls">
+      <label class="ctl">Food item
+        <select id="sel-food"></select>
+      </label>
+      <label class="ctl">Import sea/air distance (km): <b id="lbl-km"></b>
+        <input id="rng-km" type="range" min="500" max="16000" step="500" value="9500">
+      </label>
+      <label class="ctl">Local cold storage (months): <b id="lbl-mo"></b>
+        <input id="rng-mo" type="range" min="0" max="12" step="1" value="6">
+      </label>
+      <label class="ctl">Cold-room grid (gCO₂/kWh): <b id="lbl-gr"></b>
+        <input id="rng-gr" type="range" min="0" max="900" step="50" value="450">
+      </label>
+      <label class="ctl">Greenhouse heat (kg CO₂/kg): <b id="lbl-gh"></b>
+        <input id="rng-gh" type="range" min="0" max="4.0" step="0.2" value="1.8">
+      </label>
+    </div>
+
+    <div class="kpis" id="calc-kpis"></div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Total kg CO₂e per kg food across 5 sourcing pathways</h2>
+        <span class="note">Includes farm gate + transport + cold storage + greenhouse heating</span>
+      </div>
+      <div id="chart-pw"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Break-even ocean distance vs. months in local cold storage</h2>
+        <span class="note">At current electricity grid carbon intensity</span>
+      </div>
+      <div id="chart-be"></div>
+    </div>
+
+    <div class="callout" id="food-note"></div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, renderChrome, svg, text, scale, hBars, clear } from './js/kit.js';
+    import { evaluatePathways } from './js/model.js';
+
+    renderChrome({
+      brandMain: 'Food-Miles Paradox',
+      brandSub: 'FarmToTableAtlas',
+      repo: 'https://github.com/sanh2o/food-miles-carbon-paradox',
+      tabs: [['home', 'index.html', 'Foods'], ['calc', 'calculator.html', 'Calculator'], ['meth', 'methods.html', 'Methods & sources']],
+      active: 'calc',
+      footerHtml: '<span>Data: FarmToTableAtlas + IPCC/IMO freight factors</span><span><a href="methods.html">Methods &amp; sources</a></span>',
+    });
+
+    const data = await (await fetch('./data/foods.json')).json();
+    const selF = document.getElementById('sel-food');
+    data.foods.forEach((f) => {
+      const o = document.createElement('option');
+      o.value = f.id;
+      o.textContent = `${f.name} (${f.farm_co2_kg} kg farm)`;
+      selF.appendChild(o);
+    });
+    const rKm = document.getElementById('rng-km');
+    const rMo = document.getElementById('rng-mo');
+    const rGr = document.getElementById('rng-gr');
+    const rGh = document.getElementById('rng-gh');
+
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('id') && data.foods.some((f) => f.id === qs.get('id'))) selF.value = qs.get('id');
+
+    function render() {
+      const f = data.foods.find((x) => x.id === selF.value) || data.foods[0];
+      const params = { seaKm: +rKm.value, storageMonths: +rMo.value, gridGco2Kwh: +rGr.value, greenhouseCo2Kg: +rGh.value };
+      document.getElementById('lbl-km').textContent = `${fmt.n(params.seaKm)} km`;
+      document.getElementById('lbl-mo').textContent = `${params.storageMonths} mo`;
+      document.getElementById('lbl-gr').textContent = `${params.gridGco2Kwh}`;
+      document.getElementById('lbl-gh').textContent = `${params.greenhouseCo2Kg.toFixed(1)}`;
+      history.replaceState(null, '', `?${new URLSearchParams({ id: f.id, km: params.seaKm, mo: params.storageMonths }).toString()}`);
+
+      const e = evaluatePathways(f, params);
+      document.getElementById('calc-kpis').innerHTML = `
+        <div class="kpi"><span class="k">Break-even sea km</span><b>${fmt.n(e.breakEvenSeaKm, 0)} km</b><span class="s">Equal to ${params.storageMonths} mo cold storage</span></div>
+        <div class="kpi"><span class="k">Ship transport share</span><b>${fmt.n(e.transportShareSeaPct, 1)}%</b><span class="s">vs. farm gate ${fmt.n(e.farmCo2Kg, 2)} kg</span></div>
+        <div class="kpi"><span class="k">Air vs. ship multiple</span><b>${fmt.n(e.airVsShipMult, 1)}×</b><span class="s">${fmt.n(e.pathways[4].total, 2)} vs. ${fmt.n(e.pathways[1].total, 2)} kg</span></div>
+        <div class="kpi"><span class="k">Farm-gate baseline</span><b>${fmt.n(e.farmCo2Kg, 2)} kg</b><span class="s">CO₂e / kg (${f.category})</span></div>
+      `;
+
+      const colors = { local_fresh: COL.sage, sea_freight: COL.teal, local_stored: COL.indigo, greenhouse: COL.ochre, air_freight: COL.terra };
+      hBars(clear(document.getElementById('chart-pw')), e.pathways.map((p) => [p.label, p.total, colors[p.id]]),
+        { W: 640, left: 165, unit: (v) => `${fmt.n(v, 2)} kg` });
+
+      const bh = clear(document.getElementById('chart-be'));
+      const W = 680, H = 195, L = 62, R = 24, T = 18, B = 32;
+      const bs = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, bh);
+      const maxKm = Math.max(5000, evaluatePathways(f, { ...params, storageMonths: 12 }).breakEvenSeaKm * 1.1);
+      const sx = scale(0, 12, L, W - R);
+      const sy = scale(0, maxKm, H - B, T);
+      svg('line', { x1: L, x2: W - R, y1: sy(0), y2: sy(0), stroke: COL.line }, bs);
+      const pts = [];
+      for (let m = 0; m <= 12; m++) pts.push(`${sx(m)},${sy(evaluatePathways(f, { ...params, storageMonths: m }).breakEvenSeaKm)}`);
+      svg('polyline', { fill: 'none', stroke: COL.teal, 'stroke-width': 2.5, points: pts.join(' ') }, bs);
+      svg('circle', { cx: sx(params.storageMonths), cy: sy(e.breakEvenSeaKm), r: 5.5, fill: COL.terra, stroke: '#fff', 'stroke-width': 1.5 }, bs);
+      [0, 3, 6, 9, 12].forEach((m) => text(bs, sx(m), H - 10, `${m} mo`, { 'text-anchor': 'middle', class: 'lbl' }));
+      text(bs, L - 8, sy(maxKm) + 4, `${Math.round(maxKm / 1000)}k km`, { 'text-anchor': 'end', class: 'lbl' });
+
+      document.getElementById('food-note').innerHTML = `<b>${f.name}:</b> At <b>${params.gridGco2Kwh} gCO₂/kWh</b>, ${params.storageMonths} months of chilled storage equals roughly <b>${fmt.n(e.breakEvenSeaKm, 0)} km</b> of ocean container shipping.`;
+    }
+
+    [selF, rKm, rMo, rGr, rGh].forEach((el) => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

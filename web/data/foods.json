@@ -1,0 +1,178 @@
+{
+  "db_source_count": 38,
+  "foods": [
+    {
+      "category": "Dairy & Protein",
+      "cold_chain": true,
+      "farm_co2_kg": 26.5,
+      "id": "us_qsr_cities-qsr_beef_patty",
+      "name": "100% Ground Beef Patties (IQF)",
+      "perishability": "chilled",
+      "price_usd_kg": 3.45,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    },
+    {
+      "category": "Dairy & Protein",
+      "cold_chain": true,
+      "farm_co2_kg": 11.8,
+      "id": "na_metro-na_salmon",
+      "name": "Atlantic Salmon Fillet (Air-Freighted)",
+      "perishability": "ultra_fresh",
+      "price_usd_kg": 6.4,
+      "typical_sea_km": 4200,
+      "typical_storage_mo": 1
+    },
+    {
+      "category": "Produce",
+      "cold_chain": true,
+      "farm_co2_kg": 10.4,
+      "id": "europe_hub-eu_kenyan_beans",
+      "name": "Air-Freighted Fine Green Beans",
+      "perishability": "ultra_fresh",
+      "price_usd_kg": 0.95,
+      "typical_sea_km": 4200,
+      "typical_storage_mo": 1
+    },
+    {
+      "category": "Beverage & Cocoa",
+      "cold_chain": true,
+      "farm_co2_kg": 9.2,
+      "id": "europe_hub-eu_matcha_tea",
+      "name": "Ceremonial Uji Matcha & Oat Base",
+      "perishability": "semi_stable",
+      "price_usd_kg": 18.5,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    },
+    {
+      "category": "Dairy & Protein",
+      "cold_chain": true,
+      "farm_co2_kg": 8.4,
+      "id": "us_qsr_cities-qsr_deli_turkey_pork",
+      "name": "Sliced Deli Turkey, Salami & Pepperoni",
+      "perishability": "chilled",
+      "price_usd_kg": 1.95,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    },
+    {
+      "category": "Beverage & Cocoa",
+      "cold_chain": false,
+      "farm_co2_kg": 7.9,
+      "id": "na_metro-na_coffee",
+      "name": "Specialty Arabica Coffee Beans",
+      "perishability": "shelf_stable",
+      "price_usd_kg": 3.45,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    },
+    {
+      "category": "Dairy & Protein",
+      "cold_chain": true,
+      "farm_co2_kg": 7.6,
+      "id": "europe_hub-eu_brittany_butter",
+      "name": "Cultured Butter & European Dairy",
+      "perishability": "chilled",
+      "price_usd_kg": 0.58,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    },
+    {
+      "category": "Beverage & Cocoa",
+      "cold_chain": true,
+      "farm_co2_kg": 6.8,
+      "id": "india_metro-in_cocoa_bean",
+      "name": "Cocoa Beans & Butter (Chocolate)",
+      "perishability": "shelf_stable",
+      "price_usd_kg": 2.95,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    },
+    {
+      "category": "Dairy & Protein",
+      "cold_chain": true,
+      "farm_co2_kg": 6.4,
+      "id": "us_qsr_cities-qsr_cheese_dairy",
+      "name": "QSR Dairy (American, Monterey Jack, Provolone & Buttermilk)",
+      "perishability": "chilled",
+      "price_usd_kg": 0.52,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    },
+    {
+      "category": "Dairy & Protein",
+      "cold_chain": true,
+      "farm_co2_kg": 5.8,
+      "id": "us_qsr_cities-qsr_broiler_chicken",
+      "name": "QSR Broiler Chicken (Bone-In & Thighs)",
+      "perishability": "chilled",
+      "price_usd_kg": 1.48,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    },
+    {
+      "category": "Dairy & Protein",
+      "cold_chain": true,
+      "farm_co2_kg": 5.4,
+      "id": "india_metro-in_chicken",
+      "name": "Broiler Poultry (Fresh / Chilled)",
+      "perishability": "ultra_fresh",
+      "price_usd_kg": 1.28,
+      "typical_sea_km": 4200,
+      "typical_storage_mo": 1
+    },
+    {
+      "category": "Dairy & Protein",
+      "cold_chain": true,
+      "farm_co2_kg": 4.2,
+      "id": "na_metro-na_dairy_cheese",
+      "name": "Dairy (Whole Milk & Mozzarella)",
+      "perishability": "chilled",
+      "price_usd_kg": 0.49,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    },
+    {
+      "category": "Dairy & Protein",
+      "cold_chain": true,
+      "farm_co2_kg": 3.4,
+      "id": "india_metro-in_milk_butter",
+      "name": "Cooperative Dairy (Milk & Butter)",
+      "perishability": "chilled",
+      "price_usd_kg": 0.56,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    },
+    {
+      "category": "Spice & Oilseed",
+      "cold_chain": false,
+      "farm_co2_kg": 2.9,
+      "id": "india_metro-in_edible_oil",
+      "name": "Refined Cooking Oil (Sunflower / Palm)",
+      "perishability": "shelf_stable",
+      "price_usd_kg": 0.62,
+      "typical_sea_km": 9500,
+      "typical_storage_mo": 6
+    }
+  ],
+  "modes": {
+    "air": {
+      "kg_co2_per_tkm": 1.15,
+      "label": "Air Cargo"
+    },
+    "rail": {
+      "kg_co2_per_tkm": 0.025,
+      "label": "Freight Rail"
+    },
+    "ship": {
+      "kg_co2_per_tkm": 0.012,
+      "label": "Ocean Container Ship"
+    },
+    "truck": {
+      "kg_co2_per_tkm": 0.14,
+      "label": "Reefer Truck"
+    }
+  },
+  "source": "FarmToTableAtlas farm_to_table.db (sources table) + IPCC/IMO freight emission factors"
+}
